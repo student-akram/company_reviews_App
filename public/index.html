@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Company Reviews</title>
+</head>
+
+<body>
+
+<h2>Add Review</h2>
+
+<input id="company" placeholder="Company Name"><br><br>
+<textarea id="pros" placeholder="Pros"></textarea><br><br>
+<textarea id="cons" placeholder="Cons"></textarea><br><br>
+<input id="rating" type="number" min="1" max="5" placeholder="Rating 1-5"><br><br>
+
+<button onclick="addReview()">Submit</button>
+
+<hr>
+
+<h2>Search Company</h2>
+
+<input id="searchCompany" placeholder="Enter company name">
+<button onclick="search()">Search</button>
+
+<hr>
+
+<div id="result"></div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
