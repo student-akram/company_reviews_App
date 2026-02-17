@@ -1,18 +1,32 @@
 async function addReview() {
+
   const data = {
-    company: company.value,
-    pros: pros.value,
-    cons: cons.value,
-    rating: rating.value
+    company: document.getElementById("company").value.trim(),
+    pros: document.getElementById("pros").value.trim(),
+    cons: document.getElementById("cons").value.trim(),
+    rating: document.getElementById("rating").value
   };
 
-  await fetch("http://localhost:3000/reviews", {
+  console.log("Sending data:", data); // DEBUG
+
+  const res = await fetch("http://localhost:3000/reviews", {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: {
+      "Content-Type": "application/json"
+    },
     body: JSON.stringify(data)
   });
 
-  alert("Review Added!");
+  const result = await res.json();
+  console.log("Server response:", result);
+
+  alert("Review Added Successfully!");
+
+  // Clear inputs
+  document.getElementById("company").value = "";
+  document.getElementById("pros").value = "";
+  document.getElementById("cons").value = "";
+  document.getElementById("rating").value = "";
 }
 
 async function search() {
