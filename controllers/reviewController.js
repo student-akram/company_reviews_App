@@ -17,27 +17,55 @@ exports.addReview=async(req,res)=>{
     }
 
 };
-exports.getCompanyReviews=async(req,res)=>{
-    try{
-        const companyName=req.params.company;
-        const reviews=await Review.findAll({
-            where:{company:companyName}
-        })
-         if(reviews.length===0){
-            return res.json({message:"No reviews found for this company"})
-        }
-        let total=0;
-        reviews.forEach(r=>total=total+r.rating);
-        const avg=total/reviews.length;
-        res.json({
-         company: companyName,
-         averageRating: avg.toFixed(1),
-         reviews: reviews
-        });
+const { Op } = require("sequelize");   // add this at top
 
-    } catch (err) {
+exports.getCompanyReviews = async (req, res) => {
+  try {
+
+    const companyName = req.query.search || "";
+
+    const reviews = await Review.findAll({
+      where: {
+        company: {
+          [Op.like]: `%${companyName}%`
+        }
+      }
+    });
+
+    if (reviews.length === 0) {
+      return res.json([]);
+    }
+
+    // Group reviews by company
+    const grouped = {};
+
+    reviews.forEach(r => {
+      if (!grouped[r.company]) {
+        grouped[r.company] = [];
+      }
+      grouped[r.company].push(r);
+    });
+
+    const result = Object.keys(grouped).map(company => {
+
+      const companyReviews = grouped[company];
+
+      let total = 0;
+      companyReviews.forEach(r => total += r.rating);
+
+      const avg = total / companyReviews.length;
+
+      return {
+        company: company,
+        averageRating: avg.toFixed(1),
+        reviews: companyReviews
+      };
+    });
+
+    res.json(result);
+
+  } catch (err) {
     res.status(500).json({ error: err.message });
   }
-}
-
+};
    
